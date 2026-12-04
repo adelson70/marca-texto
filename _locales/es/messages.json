@@ -1,0 +1,50 @@
+{
+  "extName": {
+    "message": "Marca-Texto: resaltador y notas"
+  },
+  "extDescription": {
+    "message": "Resalta texto con colores y añade comentarios en cualquier sitio web. Todo se guarda en tu navegador."
+  },
+  "comment": {
+    "message": "Comentar"
+  },
+  "placeholder": {
+    "message": "Tu comentario…"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "delete": {
+    "message": "Eliminar"
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "yellow": {
+    "message": "Amarillo"
+  },
+  "green": {
+    "message": "Verde"
+  },
+  "blue": {
+    "message": "Azul"
+  },
+  "pink": {
+    "message": "Rosa"
+  },
+  "cannotMark": {
+    "message": "No se puede marcar esta página. Si ya estaba abierta antes de instalar la extensión, recárgala."
+  },
+  "selectHint": {
+    "message": "Selecciona un texto en la página para resaltarlo o comentarlo."
+  },
+  "copy": {
+    "message": "Copiar los resaltados de esta página"
+  },
+  "copied": {
+    "message": "Copiado ✓"
+  },
+  "notFound": {
+    "message": "texto no encontrado"
+  }
+}

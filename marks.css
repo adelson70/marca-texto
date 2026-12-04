@@ -1,0 +1,6 @@
+mt-mark { display: inline; color: #111 !important; cursor: pointer; }
+mt-mark[data-color="yellow"] { background: #ffe66d !important; }
+mt-mark[data-color="green"] { background: #b5f2a1 !important; }
+mt-mark[data-color="blue"] { background: #a9dcff !important; }
+mt-mark[data-color="pink"] { background: #ffbdd8 !important; }
+mt-mark[data-note] { border-bottom: 2px dashed #555 !important; }

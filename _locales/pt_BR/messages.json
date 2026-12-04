@@ -1,0 +1,50 @@
+{
+  "extName": {
+    "message": "Marca-Texto: destaques e notas"
+  },
+  "extDescription": {
+    "message": "Destaque trechos com cores e anote comentários em qualquer site. Tudo fica salvo no seu navegador."
+  },
+  "comment": {
+    "message": "Comentar"
+  },
+  "placeholder": {
+    "message": "Seu comentário…"
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "delete": {
+    "message": "Excluir"
+  },
+  "save": {
+    "message": "Salvar"
+  },
+  "yellow": {
+    "message": "Amarelo"
+  },
+  "green": {
+    "message": "Verde"
+  },
+  "blue": {
+    "message": "Azul"
+  },
+  "pink": {
+    "message": "Rosa"
+  },
+  "cannotMark": {
+    "message": "Não dá para marcar esta página. Se ela já estava aberta antes da instalação, recarregue-a."
+  },
+  "selectHint": {
+    "message": "Selecione um texto na página para destacar ou comentar."
+  },
+  "copy": {
+    "message": "Copiar destaques desta página"
+  },
+  "copied": {
+    "message": "Copiado ✓"
+  },
+  "notFound": {
+    "message": "trecho não encontrado"
+  }
+}

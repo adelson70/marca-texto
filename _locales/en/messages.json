@@ -1,0 +1,50 @@
+{
+  "extName": {
+    "message": "Marca-Texto: Highlighter & Notes"
+  },
+  "extDescription": {
+    "message": "Highlight text in colors and add comments on any website. Everything stays in your browser."
+  },
+  "comment": {
+    "message": "Comment"
+  },
+  "placeholder": {
+    "message": "Your comment…"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "yellow": {
+    "message": "Yellow"
+  },
+  "green": {
+    "message": "Green"
+  },
+  "blue": {
+    "message": "Blue"
+  },
+  "pink": {
+    "message": "Pink"
+  },
+  "cannotMark": {
+    "message": "This page can't be highlighted. If it was open before you installed the extension, reload it."
+  },
+  "selectHint": {
+    "message": "Select some text on the page to highlight or comment on it."
+  },
+  "copy": {
+    "message": "Copy this page's highlights"
+  },
+  "copied": {
+    "message": "Copied ✓"
+  },
+  "notFound": {
+    "message": "text not found"
+  }
+}
