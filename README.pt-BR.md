@@ -9,6 +9,7 @@ Extensão simples para Firefox e Chrome: destaque trechos com cores e comente em
 - Clique num destaque para editar o comentário, trocar a cor ou excluir.
 - O ícone da extensão lista os destaques da página e copia tudo em Markdown.
 - O popup pesquisa marcações e comentários de todas as páginas (sem diferenciar maiúsculas e acentos).
+- **Abrir tela cheia** (no popup) mostra todas as marcações numa aba: busca global, filtro por cor, agrupadas por página.
 - A chave **Ativo** do popup desliga a extensão em todos os sites: as marcas somem, nada é apagado.
 - Trechos com comentário ganham um sublinhado tracejado. Em links, edite pelo ícone.
 
@@ -29,4 +30,4 @@ Idiomas: inglês, português (Brasil) e espanhol. Para adicionar outro, copie `_
 para `_locales/<código>/` e traduza cada `message`.
 
 ## Empacotar
-    zip -r marca-texto.zip manifest.json background.js content.js marks.css popup.html popup.js icons _locales
+    zip -r marca-texto.zip manifest.json background.js common.js library.html library.js content.js marks.css popup.html popup.js icons _locales

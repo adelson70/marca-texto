@@ -1,15 +1,10 @@
-const api = globalThis.browser ?? globalThis.chrome;
-const COLORS = { yellow: "#ffe66d", green: "#b5f2a1", blue: "#a9dcff", pink: "#ffbdd8" };
 const MAX_RESULTS = 100;
 const $ = (id) => document.getElementById(id);
-const t = (name) => api.i18n.getMessage(name);
 
 let tab;
 let info = null; // current page, or null when it can't be highlighted
 let all = null; // every highlight, loaded on the first search
 
-// Search ignores case and accents.
-const fold = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const short = (text) => (text.length > 120 ? text.slice(0, 120) + "…" : text);
 
 async function readPage() {
@@ -64,7 +59,7 @@ async function render() {
   if (query !== fold($("search").value.trim())) return;
 
   const items = query
-    ? all.filter((i) => fold(`${i.quote}\n${i.note}\n${i.title ?? ""}`).includes(query)).slice(0, MAX_RESULTS)
+    ? all.filter((i) => searchText(i).includes(query)).slice(0, MAX_RESULTS)
     : [...(info?.items ?? [])].sort((a, b) => a.start - b.start);
 
   $("list").replaceChildren(...items.map((item) => row(item, !!query)));
@@ -76,10 +71,15 @@ async function render() {
 $("copy").onclick = async () => {
   const body = [...info.items]
     .sort((a, b) => a.start - b.start)
-    .map((i) => "> " + i.quote.replace(/\n+/g, "\n> ") + (i.note ? "\n\n" + i.note : ""))
+    .map(toMarkdown)
     .join("\n\n---\n\n");
   await navigator.clipboard.writeText(`# ${info.title}\n${info.url}\n\n${body}\n`);
   $("copy").textContent = t("copied");
+};
+
+$("library").onclick = async () => {
+  await api.tabs.create({ url: api.runtime.getURL("library.html") });
+  window.close();
 };
 
 $("enabled").onchange = (e) => api.storage.local.set({ enabled: e.target.checked });
@@ -88,6 +88,7 @@ $("search").oninput = render;
 async function init() {
   document.documentElement.lang = api.i18n.getUILanguage();
   $("copy").textContent = t("copy");
+  $("library").textContent = t("openLibrary");
   $("enabledLabel").textContent = t("enabled");
   $("search").placeholder = t("search");
   $("enabled").checked = (await api.storage.local.get("enabled")).enabled !== false;

@@ -9,6 +9,7 @@ A small Firefox and Chrome extension for readers: highlight text in colors and c
 - Click a highlight to edit its comment, change its color or delete it.
 - The toolbar icon lists the page's highlights and copies them as Markdown.
 - The popup searches highlights and notes across all pages (ignoring case and accents).
+- **Open full view** (in the popup) is a full-tab library: search every highlight, filter by color, grouped by page.
 - The popup's **On** switch disables the extension everywhere: marks are hidden, nothing is deleted.
 - Commented passages get a dashed underline. Inside links, edit them from the toolbar icon.
 
@@ -29,4 +30,4 @@ Languages: English, Português (Brasil), Español. To add one, copy `_locales/en
 to `_locales/<code>/` and translate each `message`.
 
 ## Packaging
-    zip -r marca-texto.zip manifest.json background.js content.js marks.css popup.html popup.js icons _locales
+    zip -r marca-texto.zip manifest.json background.js common.js library.html library.js content.js marks.css popup.html popup.js icons _locales

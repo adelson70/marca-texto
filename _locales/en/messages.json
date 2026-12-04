@@ -55,5 +55,14 @@
   },
   "noResults": {
     "message": "Nothing found."
+  },
+  "openLibrary": {
+    "message": "Open full view"
+  },
+  "count": {
+    "message": "$1 highlight(s)"
+  },
+  "more": {
+    "message": "Show more"
   }
 }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "permissions": ["storage", "unlimitedStorage"],
@@ -10,7 +10,7 @@
   "icons": { "48": "icons/48.png", "128": "icons/128.png" },
   "action": { "default_popup": "popup.html", "default_icon": "icons/48.png" },
   "content_scripts": [
-    { "matches": ["<all_urls>"], "js": ["content.js"], "css": ["marks.css"] }
+    { "matches": ["<all_urls>"], "js": ["common.js", "content.js"], "css": ["marks.css"] }
   ],
   "browser_specific_settings": {
     "gecko": {

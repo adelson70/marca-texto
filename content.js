@@ -1,8 +1,5 @@
 (() => {
-  const api = globalThis.browser ?? globalThis.chrome;
-  const COLORS = { yellow: "#ffe66d", green: "#b5f2a1", blue: "#a9dcff", pink: "#ffbdd8" };
   const CONTEXT = 32;
-  const t = (name) => api.i18n.getMessage(name);
 
   // The #hash only counts on sites that use it for routing.
   const pageUrl = () => {
@@ -202,7 +199,7 @@
       const anchor = anchorFrom(range);
       if (!anchor) return close();
       const id = crypto.randomUUID?.() ?? String(Date.now() + Math.random());
-      const item = { id, page: pageUrl(), title: document.title, color, note: "", ...anchor };
+      const item = { id, page: pageUrl(), title: document.title, created: Date.now(), color, note: "", ...anchor };
       getSelection().removeAllRanges();
       close();
       await save(item);

@@ -13,7 +13,7 @@
     li { display: flex; gap: 6px; margin-bottom: 6px; border-left: 6px solid; padding-left: 8px; }
     .go { flex: 1; text-align: left; background: none; border: 0; padding: 2px 0; color: inherit; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
     .go small { display: block; opacity: .7; margin-top: 2px; }
-    #copy { width: 100%; margin-top: 8px; padding: 6px; }
+    #library, #copy { width: 100%; margin-top: 8px; padding: 6px; }
   </style>
 </head>
 <body>
@@ -25,6 +25,8 @@
   <p id="empty" hidden></p>
   <ul id="list"></ul>
   <button id="copy" hidden></button>
+  <button id="library"></button>
+  <script src="common.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
