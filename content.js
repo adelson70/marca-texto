@@ -15,6 +15,7 @@
   let url = pageUrl();
   let items = []; // in-memory copy of this page's highlights
   let missing = new Set();
+  let enabled = true;
 
   async function load() {
     const target = pageUrl();
@@ -121,7 +122,8 @@
   const unwrap = (mark) => mark.replaceWith(...mark.childNodes);
 
   function render() {
-    const ids = new Set(items.map((i) => i.id));
+    const shown = enabled ? items : []; // turned off: hide marks, keep the data
+    const ids = new Set(shown.map((i) => i.id));
     const painted = new Set();
     for (const mark of document.querySelectorAll("mt-mark")) {
       if (ids.has(mark.dataset.id)) painted.add(mark.dataset.id);
@@ -129,7 +131,7 @@
     }
     missing = new Set();
     let index;
-    for (const item of items) {
+    for (const item of shown) {
       if (!painted.has(item.id) && !paint(item, (index ??= textIndex()))) missing.add(item.id);
       for (const mark of marksOf(item.id)) {
         mark.dataset.color = item.color;
@@ -200,7 +202,7 @@
       const anchor = anchorFrom(range);
       if (!anchor) return close();
       const id = crypto.randomUUID?.() ?? String(Date.now() + Math.random());
-      const item = { id, page: pageUrl(), color, note: "", ...anchor };
+      const item = { id, page: pageUrl(), title: document.title, color, note: "", ...anchor };
       getSelection().removeAllRanges();
       close();
       await save(item);
@@ -241,7 +243,7 @@
   // ---------- Events ----------
 
   document.addEventListener("mouseup", (e) => {
-    if (e.composedPath().includes(host)) return;
+    if (!enabled || e.composedPath().includes(host)) return;
     const target = e.target;
     setTimeout(() => {
       const selection = getSelection();
@@ -266,10 +268,17 @@
       edit(msg.id);
       reply(true);
     }
-    if (msg.type === "remove") {
-      remove(msg.id).then(() => reply(true));
+    if (msg.type === "reload") {
+      load().then(() => reply(true));
       return true;
     }
+  });
+
+  api.storage.onChanged.addListener((changes) => {
+    if (!changes.enabled) return;
+    enabled = changes.enabled.newValue !== false;
+    if (!enabled) close();
+    render();
   });
 
   // Picks up changes made to the same page in another tab.
@@ -290,5 +299,8 @@
     }, 1000);
   }).observe(document.body, { childList: true, subtree: true });
 
-  load();
+  api.storage.local.get("enabled").then((stored) => {
+    enabled = stored.enabled !== false;
+    load();
+  });
 })();

@@ -46,5 +46,14 @@
   },
   "notFound": {
     "message": "trecho não encontrado"
+  },
+  "enabled": {
+    "message": "Ativo"
+  },
+  "search": {
+    "message": "Pesquisar marcações e comentários…"
+  },
+  "noResults": {
+    "message": "Nada encontrado."
   }
 }

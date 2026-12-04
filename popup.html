@@ -5,7 +5,10 @@
   <style>
     :root { color-scheme: light dark; }
     body { width: 320px; margin: 0; padding: 10px; font: 13px system-ui, sans-serif; }
-    h1 { font-size: 15px; margin: 0 0 8px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    h1 { font-size: 15px; margin: 0; }
+    header label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
+    #search { box-sizing: border-box; width: 100%; padding: 6px; margin-bottom: 8px; font: inherit; }
     ul { list-style: none; margin: 0; padding: 0; max-height: 380px; overflow-y: auto; }
     li { display: flex; gap: 6px; margin-bottom: 6px; border-left: 6px solid; padding-left: 8px; }
     .go { flex: 1; text-align: left; background: none; border: 0; padding: 2px 0; color: inherit; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
@@ -14,7 +17,11 @@
   </style>
 </head>
 <body>
-  <h1>Marca-Texto</h1>
+  <header>
+    <h1>Marca-Texto</h1>
+    <label><input type="checkbox" id="enabled" checked><span id="enabledLabel"></span></label>
+  </header>
+  <input type="search" id="search" autofocus>
   <p id="empty" hidden></p>
   <ul id="list"></ul>
   <button id="copy" hidden></button>

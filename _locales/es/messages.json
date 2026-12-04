@@ -46,5 +46,14 @@
   },
   "notFound": {
     "message": "texto no encontrado"
+  },
+  "enabled": {
+    "message": "Activo"
+  },
+  "search": {
+    "message": "Buscar resaltados y comentarios…"
+  },
+  "noResults": {
+    "message": "No se encontró nada."
   }
 }

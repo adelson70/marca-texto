@@ -8,6 +8,8 @@ Extensão simples para Firefox e Chrome: destaque trechos com cores e comente em
 - Selecione um texto e escolha uma cor ou **💬 Comentar**.
 - Clique num destaque para editar o comentário, trocar a cor ou excluir.
 - O ícone da extensão lista os destaques da página e copia tudo em Markdown.
+- O popup pesquisa marcações e comentários de todas as páginas (sem diferenciar maiúsculas e acentos).
+- A chave **Ativo** do popup desliga a extensão em todos os sites: as marcas somem, nada é apagado.
 - Trechos com comentário ganham um sublinhado tracejado. Em links, edite pelo ícone.
 
 ## Instalar (modo desenvolvedor)

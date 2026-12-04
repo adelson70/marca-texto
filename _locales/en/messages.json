@@ -46,5 +46,14 @@
   },
   "notFound": {
     "message": "text not found"
+  },
+  "enabled": {
+    "message": "On"
+  },
+  "search": {
+    "message": "Search highlights and notes…"
+  },
+  "noResults": {
+    "message": "Nothing found."
   }
 }

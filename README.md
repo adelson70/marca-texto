@@ -8,6 +8,8 @@ A small Firefox and Chrome extension for readers: highlight text in colors and c
 - Select some text, then pick a color or **💬 Comment**.
 - Click a highlight to edit its comment, change its color or delete it.
 - The toolbar icon lists the page's highlights and copies them as Markdown.
+- The popup searches highlights and notes across all pages (ignoring case and accents).
+- The popup's **On** switch disables the extension everywhere: marks are hidden, nothing is deleted.
 - Commented passages get a dashed underline. Inside links, edit them from the toolbar icon.
 
 ## Install (developer mode)

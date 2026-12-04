@@ -21,10 +21,20 @@ async function run(mode, action) {
 }
 
 const ops = {
+  all: () => run("readonly", (store) => store.getAll()),
   list: ({ page }) => run("readonly", (store) => store.index("page").getAll(page)),
   put: ({ item }) => run("readwrite", (store) => store.put(item)),
   remove: ({ id }) => run("readwrite", (store) => store.delete(id)),
 };
+
+// "OFF" badge on the toolbar icon while highlighting is disabled.
+const badge = async () => {
+  const { enabled } = await api.storage.local.get("enabled");
+  api.action.setBadgeText({ text: enabled === false ? "OFF" : "" });
+};
+api.storage.onChanged.addListener(badge);
+api.runtime.onStartup.addListener(badge);
+badge();
 
 api.runtime.onMessage.addListener((msg, _sender, reply) => {
   ops[msg.op]?.(msg).then(reply, (error) => (console.error(error), reply(null)));
