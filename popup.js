@@ -31,7 +31,7 @@ function row(item, searching) {
   }
   go.onclick = async () => {
     if (here) await api.tabs.sendMessage(tab.id, { type: "open", id: item.id });
-    else await api.tabs.create({ url: item.page });
+    else await openAt(item);
     window.close();
   };
 

@@ -10,6 +10,7 @@ A small Firefox and Chrome extension for readers: highlight text in colors and c
 - The toolbar icon lists the page's highlights and copies them as Markdown.
 - The popup searches highlights and notes across all pages (ignoring case and accents).
 - **Open full view** (in the popup) is a full-tab library: search every highlight, filter by color, grouped by page.
+  Click a passage or its note to open the page, scroll to it and show the comment.
 - The popup's **On** switch disables the extension everywhere: marks are hidden, nothing is deleted.
 - Commented passages get a dashed underline. Inside links, edit them from the toolbar icon.
 

@@ -13,6 +13,8 @@
   let items = []; // in-memory copy of this page's highlights
   let missing = new Set();
   let enabled = true;
+  let revealed = null; // highlight the user asked to see, shown even while turned off
+  let pending = null; // highlight still waiting to be scrolled to
 
   async function load() {
     const target = pageUrl();
@@ -119,7 +121,8 @@
   const unwrap = (mark) => mark.replaceWith(...mark.childNodes);
 
   function render() {
-    const shown = enabled ? items : []; // turned off: hide marks, keep the data
+    // Turned off: hide marks, keep the data.
+    const shown = enabled ? items : items.filter((i) => i.id === revealed);
     const ids = new Set(shown.map((i) => i.id));
     const painted = new Set();
     for (const mark of document.querySelectorAll("mt-mark")) {
@@ -141,6 +144,32 @@
         }
       }
     }
+    if (pending && marksOf(pending).length) jump();
+  }
+
+  // ---------- Jumping to a highlight ----------
+
+  function reveal(id) {
+    revealed = pending = id;
+    render();
+    // The text may be gone or not loaded yet: after a while, show the note anyway.
+    setTimeout(() => pending === id && ((pending = null), edit(id)), 5000);
+  }
+
+  function jump() {
+    const id = pending;
+    pending = null;
+    const scroll = () => marksOf(id)[0]?.scrollIntoView({ block: "center", behavior: "instant" });
+    scroll();
+    for (const mark of marksOf(id)) {
+      mark.dataset.flash = "";
+      setTimeout(() => delete mark.dataset.flash, 2500);
+    }
+    // Images and late content can shift the page, so scroll once more before opening the note.
+    setTimeout(() => {
+      scroll();
+      if (items.find((i) => i.id === id)?.note) edit(id);
+    }, 800);
   }
 
   // ---------- Floating UI (isolated from the site's CSS) ----------
@@ -229,6 +258,7 @@
     // Without a mark (text not found), the editor opens in the screen corner.
     const rect = mark?.getBoundingClientRect() ?? { left: innerWidth, top: 0, bottom: 0 };
     show("editor", rect,
+      ...(mark ? [] : [el("div", { textContent: "⚠ " + t("notFound") + ": " + item.quote.slice(0, 120) })]),
       el("div", { className: "row" }, ...colors, el("button", { className: "end", textContent: "✕", title: t("close"), onclick: close })),
       text,
       el("div", { className: "row" },
@@ -261,8 +291,7 @@
   api.runtime.onMessage.addListener((msg, _sender, reply) => {
     if (msg.type === "info") reply({ url: pageUrl(), title: document.title, items, missing: [...missing] });
     if (msg.type === "open") {
-      marksOf(msg.id)[0]?.scrollIntoView({ block: "center" });
-      edit(msg.id);
+      reveal(msg.id);
       reply(true);
     }
     if (msg.type === "reload") {
@@ -296,8 +325,12 @@
     }, 1000);
   }).observe(document.body, { childList: true, subtree: true });
 
-  api.storage.local.get("enabled").then((stored) => {
-    enabled = stored.enabled !== false;
-    load();
+  api.storage.local.get(["enabled", "goto"]).then(async ({ enabled: stored, goto }) => {
+    enabled = stored !== false;
+    await load();
+    if (goto?.page === pageUrl() && Date.now() - goto.at < 60000) {
+      await api.storage.local.remove("goto");
+      reveal(goto.id);
+    }
   });
 })();

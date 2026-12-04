@@ -37,7 +37,9 @@ function card(item) {
       await read();
     },
   });
-  const article = el("article", {}, el("div", {}, el("p", { textContent: item.quote }), ...(item.note ? [el("p", { textContent: item.note })] : [])), remove);
+  const go = el("button", { className: "go", onclick: () => openAt(item) }, el("span", { textContent: item.quote }));
+  if (item.note) go.append(el("em", { textContent: item.note }));
+  const article = el("article", {}, go, remove);
   article.style.borderColor = COLORS[item.color];
   return article;
 }
@@ -53,8 +55,7 @@ function render() {
   for (const list of groups(found)) {
     if (left <= 0) break;
     const { page, title } = list[0];
-    const link = el("a", { href: page, target: "_blank", rel: "noopener", textContent: title || page });
-    sections.push(el("section", {}, el("h2", {}, link), el("small", { textContent: page }), ...list.slice(0, left).map(card)));
+    sections.push(el("section", {}, el("h2", { textContent: title || page }), el("small", { textContent: page }), ...list.slice(0, left).map(card)));
     left -= list.length;
   }
 

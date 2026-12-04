@@ -18,10 +18,12 @@
     h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
     section > small { display: block; opacity: .6; overflow-wrap: anywhere; }
     article { display: flex; gap: 12px; margin-top: 10px; padding-left: 12px; border-left: 6px solid; }
-    article > div { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
-    article p { margin: 0; }
-    article p + p { margin-top: 6px; font-style: italic; opacity: .75; }
     article button { align-self: start; cursor: pointer; }
+    article .go { flex: 1; min-width: 0; padding: 4px 6px; border: 0; border-radius: 6px; background: none; color: inherit;
+      font: inherit; text-align: left; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .go:hover, .go:focus-visible { background: #8882; }
+    .go span, .go em { display: block; }
+    .go em { margin-top: 6px; opacity: .75; }
     #more:not([hidden]) { display: block; margin: 24px auto 0; padding: 8px 20px; }
   </style>
 </head>
